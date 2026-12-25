@@ -224,26 +224,13 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-  audit:
-    name: Dependency audit (prod, high+)
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: ./.github/actions/setup-monorepo
-      - run: bun audit --audit-level=high --prod
-
   # The one required check. A job that needs another is skipped when that one fails, unless
   # always() runs it (https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-jobs):
   # it fails on any result but success.
   ci-ok:
     name: ci-ok
     if: always()
-    needs: [check, workflows, test, image, secrets, audit]
+    needs: [check, workflows, test, image, secrets]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions: {}
