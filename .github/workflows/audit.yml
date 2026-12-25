@@ -1,0 +1,31 @@
+# The production dependencies against the published advisories, every Monday. Not a check of the PRs:
+# there, an advisory for a package no PR touches blocked them all, the fixes included. A failed run
+# e-mails the author of the cron. GitHub's dependency graph does not read bun.lock, so neither
+# Dependabot's alerts nor actions/dependency-review-action see the transitive packages.
+
+name: Dependency audit
+
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    name: Dependency audit (prod, high+)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-monorepo
+      - run: bun audit --audit-level=high --prod
