@@ -19,8 +19,7 @@ Dans l'ordre de lecture ; on n'affirme que ce qu'on peut prouver.
   (`produit.md`, `architecture.md`, `tuteur.md`, `charte.md`, `etat.md`), jamais seulement dans
   une mémoire d'agent.
 - Stack, structure, démarrage : `README.md`. Règles d'une partie du code :
-  `.claude/rules/<sujet>.md`, chargées sur ses chemins. Les règles valables pour tous les projets
-  (TDD, tests, plan, revue) sont dans `~/.claude/` et ne se répètent pas ici.
+  `.claude/rules/<sujet>.md`, chargées sur ses chemins.
 
 ## Commandes
 
